@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum FlowIntensity {
+  none
+  spotting
+  light
+  medium
+  heavy
+}
+
+model User {
+  id           String  @id @default(cuid())
+  email        String  @unique
+  name         String
+  passwordHash String
+  cycles       Cycle[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cycle {
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startDate          DateTime  @db.Date
+  // null until the cycle closes (i.e. the next cycle starts)
+  endDate            DateTime? @db.Date
+  predictedStartDate DateTime? @db.Date
+  predictedEndDate   DateTime? @db.Date
+  dayLogs            DayLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, startDate])
+}
+
+model DayLog {
+  id            String        @id @default(cuid())
+  cycleId       String
+  cycle         Cycle         @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  date          DateTime      @db.Date
+  flowIntensity FlowIntensity @default(none)
+  symptoms      String[]      @default([])
+  mood          String[]      @default([])
+  notes         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cycleId, date])
+}

@@ -1,0 +1,22 @@
+/* Shared design tokens for all apps in the platform (Tailwind v4 theme).
+   Calm, restrained palette — phase colors are the one place color carries
+   meaning (see CLAUDE.md design direction). Placeholder values for now. */
+
+@theme {
+  /* Cycle phase colors (placeholder hues, to be refined with real UI) */
+  --color-phase-menstrual: #e11d48; /* rose-600 */
+  --color-phase-follicular: #0d9488; /* teal-600 */
+  --color-phase-ovulation: #7c3aed; /* violet-600 */
+  --color-phase-luteal: #d97706; /* amber-600 */
+
+  /* Soft backgrounds for calendar day cells per phase */
+  --color-phase-menstrual-soft: #ffe4e6; /* rose-100 */
+  --color-phase-follicular-soft: #ccfbf1; /* teal-100 */
+  --color-phase-ovulation-soft: #ede9fe; /* violet-100 */
+  --color-phase-luteal-soft: #fef3c7; /* amber-100 */
+
+  /* Neutral surface + text */
+  --color-surface: #fafaf9; /* stone-50 */
+  --color-ink: #1c1917; /* stone-900 */
+  --color-ink-muted: #78716c; /* stone-500 */
+}
