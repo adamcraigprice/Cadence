@@ -1,0 +1,213 @@
+/* Cadence showcase. Plain CSS, no build step. Same palette and type as the app. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("screens/assets/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("screens/assets/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --menstrual: #d4505c;
+  --follicular: #4f977d;
+  --ovulation: #8468c7;
+  --luteal: #c98a36;
+  --menstrual-soft: #f8dfe1;
+  --follicular-soft: #dcede5;
+  --ovulation-soft: #e9e3f6;
+  --luteal-soft: #f5e6cf;
+  --surface: #f6f2ed;
+  --card: #fffdfa;
+  --sunken: #efe9e2;
+  --line: #e6ded5;
+  --ink: #2b2420;
+  --muted: #85796f;
+  --faint: #b5aaa0;
+  --on-ink: #fffdfa;
+  --display: "Fraunces", ui-serif, Georgia, serif;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --menstrual: #ec7882;
+    --follicular: #74b89c;
+    --ovulation: #a891e0;
+    --luteal: #e0a95c;
+    --surface: #151210;
+    --card: #1f1b18;
+    --sunken: #191613;
+    --line: #332d28;
+    --ink: #f3ece5;
+    --muted: #a3978d;
+    --faint: #6c625a;
+    --on-ink: #1a1614;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin: 0;
+}
+p { margin: 0 0 1em; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 99; background: var(--card); padding: 8px 12px; border-radius: 8px; }
+
+/* header */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 22px; font-variation-settings: "SOFT" 100; }
+.brand path { fill: none; stroke-width: 3.4; stroke-linecap: round; }
+.a1 { stroke: var(--menstrual); } .a2 { stroke: var(--follicular); } .a3 { stroke: var(--ovulation); } .a4 { stroke: var(--luteal); }
+.top ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.top nav a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 15px; color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); background: var(--sunken); }
+@media (max-width: 760px) { .top nav li:not(:last-child) { display: none; } }
+
+/* hero */
+.hero { padding: 72px 0 40px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; }
+.kicker { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+.hero h1 { font-size: clamp(44px, 6.4vw, 78px); }
+.pitch { font-size: 20px; color: var(--muted); max-width: 34em; margin-top: 24px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 16px; font-weight: 550; font-size: 16px; text-decoration: none; }
+.btn.primary { background: var(--ink); color: var(--on-ink); }
+.btn.ghost { border: 1px solid var(--line); background: var(--card); }
+.btn:hover { transform: translateY(-1px); }
+.theme { display: flex; align-items: center; gap: 6px; margin-top: 28px; font-size: 14px; color: var(--muted); }
+.theme span { margin-right: 4px; }
+.theme button {
+  font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.theme button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.hero-phone { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hero-phone figcaption { font-size: 14px; color: var(--muted); text-align: center; max-width: 26em; }
+@media (max-width: 900px) {
+  .hero { padding-top: 48px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+}
+
+/* phone frames: a 390x844 screen scaled to fit */
+.phone {
+  /* --s is --w / 390, written out because CSS can't divide two lengths. */
+  --w: 300px;
+  --s: 0.7692;
+  position: relative;
+  width: calc(var(--w) + 22px);
+  height: calc(var(--w) * 844 / 390 + 22px);
+  padding: 11px;
+  border-radius: 54px;
+  background: #1b1714;
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 60px -20px rgba(60, 35, 20, .35), 0 10px 20px -10px rgba(60, 35, 20, .25);
+  flex: none;
+}
+.phone::after {
+  content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+  width: 31%; height: 26px; border-radius: 20px; background: #0d0b0a; pointer-events: none;
+}
+.phone iframe {
+  display: block;
+  width: 390px; height: 844px;
+  border: 0; border-radius: calc(43px / var(--s));
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  background: var(--surface);
+}
+.phone > iframe { position: absolute; top: 11px; left: 11px; }
+.phone { overflow: hidden; }
+.phone.large { --w: 340px; --s: 0.8718; }
+
+/* sections */
+.band { padding: 96px 0; }
+.band.tint { background: var(--card); border-block: 1px solid var(--line); }
+.section-head { max-width: 46em; margin-bottom: 48px; }
+.section-head h2, .split h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 18px; }
+.lede, .split p { color: var(--muted); font-size: 18px; }
+
+.phones { display: flex; gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 28px; margin: 0 -4px; }
+.phones figure { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 18px; }
+.phones .phone { --w: 250px; --s: 0.6410; }
+.phones figcaption { max-width: 272px; }
+.phones h3 { font-size: 22px; margin-bottom: 6px; }
+.phones figcaption p { color: var(--muted); font-size: 15px; margin: 0; }
+.phones.pair { justify-content: center; }
+.phones.pair .phone { --w: 230px; --s: 0.5897; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.split.reverse > :first-child { order: 0; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 40px; } }
+
+.ring-art { display: flex; justify-content: center; }
+.ring-art svg { width: min(100%, 380px); height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; padding: 0; margin: 24px 0 0; font-size: 15px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 14px; height: 14px; border-radius: 5px; display: inline-block; }
+.p1 { background: var(--menstrual); } .p2 { background: var(--follicular); } .p3 { background: var(--ovulation); } .p4 { background: var(--luteal); }
+
+.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.ticks li { position: relative; padding-left: 30px; color: var(--ink); }
+.ticks li::before {
+  content: ""; position: absolute; left: 2px; top: 0.45em; width: 14px; height: 14px; border-radius: 50%;
+  border: 3px solid var(--follicular); box-sizing: border-box;
+}
+.ticks li:nth-child(4n+2)::before { border-color: var(--ovulation); }
+.ticks li:nth-child(4n+3)::before { border-color: var(--luteal); }
+.ticks li:nth-child(4n+4)::before { border-color: var(--menstrual); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cards article { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 26px; }
+.cards h3 { font-size: 22px; margin-bottom: 12px; }
+.cards p { color: var(--muted); font-size: 16px; margin: 0; }
+@media (max-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 48px; }
+.chips li { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px; font-size: 15px; }
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; }
+.numbers div { border-top: 1px solid var(--line); padding-top: 18px; }
+.numbers dt { font-family: var(--display); font-variation-settings: "SOFT" 100; font-size: 56px; line-height: 1; }
+.numbers dd { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) { .numbers { grid-template-columns: 1fr 1fr; } }
+
+.foot { padding: 56px 0 72px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.foot .small { font-size: 13px; color: var(--faint); }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .band { padding: 72px 0; }
+  .phone.large { --w: 290px; --s: 0.7436; }
+  .phones .phone { --w: 236px; --s: 0.6051; }
+  .phones.pair .phone { --w: 236px; --s: 0.6051; }
+  .pitch { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
