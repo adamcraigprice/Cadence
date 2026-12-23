@@ -1,22 +1,122 @@
-/* Shared design tokens for all apps in the platform (Tailwind v4 theme).
-   Calm, restrained palette — phase colors are the one place color carries
-   meaning (see CLAUDE.md design direction). Placeholder values for now. */
+/* Shared design tokens for every app on the platform (Tailwind v4 theme).
+   A warm, quiet palette: paper, ink and four phase colours. The phase
+   colours are the one place colour carries meaning. Every token is a CSS
+   variable, so dark mode only has to swap values (see the media query). */
 
 @theme {
-  /* Cycle phase colors (placeholder hues, to be refined with real UI) */
-  --color-phase-menstrual: #e11d48; /* rose-600 */
-  --color-phase-follicular: #0d9488; /* teal-600 */
-  --color-phase-ovulation: #7c3aed; /* violet-600 */
-  --color-phase-luteal: #d97706; /* amber-600 */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, "New York", Georgia, serif;
 
-  /* Soft backgrounds for calendar day cells per phase */
-  --color-phase-menstrual-soft: #ffe4e6; /* rose-100 */
-  --color-phase-follicular-soft: #ccfbf1; /* teal-100 */
-  --color-phase-ovulation-soft: #ede9fe; /* violet-100 */
-  --color-phase-luteal-soft: #fef3c7; /* amber-100 */
+  /* Phase colours */
+  --color-phase-menstrual: #d4505c;
+  --color-phase-follicular: #4f977d;
+  --color-phase-ovulation: #8468c7;
+  --color-phase-luteal: #c98a36;
 
-  /* Neutral surface + text */
-  --color-surface: #fafaf9; /* stone-50 */
-  --color-ink: #1c1917; /* stone-900 */
-  --color-ink-muted: #78716c; /* stone-500 */
+  /* Soft fills for calendar cells and chips */
+  --color-phase-menstrual-soft: #f8dfe1;
+  --color-phase-follicular-soft: #dcede5;
+  --color-phase-ovulation-soft: #e9e3f6;
+  --color-phase-luteal-soft: #f5e6cf;
+
+  /* Surfaces, lines and text */
+  --color-surface: #f6f2ed;
+  --color-card: #fffdfa;
+  --color-sunken: #efe9e2;
+  --color-line: #e6ded5;
+  --color-ink: #2b2420;
+  --color-ink-muted: #85796f;
+  --color-ink-faint: #b5aaa0;
+  --color-on-ink: #fffdfa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-phase-menstrual: #ec7882;
+    --color-phase-follicular: #74b89c;
+    --color-phase-ovulation: #a891e0;
+    --color-phase-luteal: #e0a95c;
+
+    --color-phase-menstrual-soft: #3d2326;
+    --color-phase-follicular-soft: #1e3129;
+    --color-phase-ovulation-soft: #2b253c;
+    --color-phase-luteal-soft: #382b1a;
+
+    --color-surface: #151210;
+    --color-card: #1f1b18;
+    --color-sunken: #191613;
+    --color-line: #332d28;
+    --color-ink: #f3ece5;
+    --color-ink-muted: #a3978d;
+    --color-ink-faint: #6c625a;
+    --color-on-ink: #1a1614;
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Fraunces' soft axis gives headings and numbers a calm, rounded feel. */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.01em;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-sheet {
+  animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-fade {
+  animation: fade-in 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

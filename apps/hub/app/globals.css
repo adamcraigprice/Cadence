@@ -1,7 +1,2 @@
 @import "tailwindcss";
 @import "@repo/ui/styles.css";
-
-body {
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-}
