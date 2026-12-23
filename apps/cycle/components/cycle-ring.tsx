@@ -43,12 +43,6 @@ export function CycleRing({
             strokeLinecap="butt"
           />
         ))}
-        {/* tick every 7 days */}
-        {days.map((_, i) =>
-          i % 7 === 0 ? (
-            <circle key={`t${i}`} cx={pointOn(c, c, r - 22, i * step)[0]} cy={pointOn(c, c, r - 22, i * step)[1]} r="1.6" fill="var(--color-ink-faint)" />
-          ) : null,
-        )}
         <circle cx={mx} cy={my} r="13" fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth="2.5" />
         <circle cx={mx} cy={my} r="4" fill="var(--color-ink)" />
       </svg>

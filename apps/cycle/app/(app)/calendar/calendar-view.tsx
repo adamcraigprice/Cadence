@@ -60,9 +60,10 @@ export function CalendarView(props: Props) {
     <div className="lg:grid lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:items-start lg:gap-12">
       <section className="animate-rise">
         <div className="flex items-end justify-between">
-          <h1 className="font-display text-4xl">
-            {props.monthLabel} <span className="text-(--color-ink-faint)">{props.yearLabel}</span>
-          </h1>
+          <div>
+            <p className="text-sm text-(--color-ink-muted)">{props.yearLabel}</p>
+            <h1 className="font-display text-4xl">{props.monthLabel}</h1>
+          </div>
           <div className="flex items-center gap-1">
             {props.todayHref && (
               <Link href={props.todayHref} className="mr-1 rounded-full px-3 py-2 text-sm font-medium text-(--color-ink-muted)">

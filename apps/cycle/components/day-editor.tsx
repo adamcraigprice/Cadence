@@ -32,7 +32,7 @@ function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () 
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`min-h-11 rounded-full border px-4 text-sm capitalize transition-colors ${
+      className={`min-h-11 rounded-full border px-4 text-sm transition-colors first-letter:uppercase ${
         on
           ? "border-(--color-ink) bg-(--color-ink) text-(--color-on-ink)"
           : "border-(--color-line) bg-(--color-card) text-(--color-ink) active:bg-(--color-sunken)"

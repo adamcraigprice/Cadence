@@ -69,16 +69,13 @@ export default async function InsightsPage() {
 
       <section className="animate-rise grid grid-cols-3 gap-3" style={{ animationDelay: "60ms" }}>
         {[
-          { v: fmt(stats.averageLength), u: "days", l: "Average cycle" },
-          { v: fmt(stats.averagePeriod), u: "days", l: "Average period" },
-          { v: variation === null ? "–" : `±${Math.ceil(variation / 2)}`, u: "days", l: "Variation" },
+          { v: fmt(stats.averageLength), l: "day cycle, on average" },
+          { v: fmt(stats.averagePeriod), l: "day period, on average" },
+          { v: variation === null ? "–" : `±${Math.ceil(variation / 2)}`, l: "days of variation" },
         ].map((t) => (
-          <div key={t.l} className="rounded-3xl border border-(--color-line) bg-(--color-card) p-4">
-            <p className="font-display text-3xl leading-none">
-              {t.v}
-              <span className="ml-1 font-sans text-xs text-(--color-ink-faint)">{t.v === "–" ? "" : t.u}</span>
-            </p>
-            <p className="mt-2 text-xs text-(--color-ink-muted)">{t.l}</p>
+          <div key={t.l} className="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-card) p-4">
+            <p className="font-display text-3xl leading-none">{t.v}</p>
+            <p className="mt-2 text-xs leading-snug text-(--color-ink-muted)">{t.l}</p>
           </div>
         ))}
       </section>
@@ -105,7 +102,7 @@ export default async function InsightsPage() {
                     {isOpen ? (
                       <div className="h-full rounded-full" style={{ width: `${(c.periodLength / maxLen) * 100}%`, background: PHASE_VAR.menstrual }} />
                     ) : (
-                      <div className="flex h-full rounded-full" style={{ width: `${(len / maxLen) * 100}%`, background: "var(--color-line)" }}>
+                      <div className="flex h-full rounded-full" style={{ width: `${(len / maxLen) * 100}%`, background: "color-mix(in srgb, var(--color-ink-faint) 45%, transparent)" }}>
                         <div className="h-full rounded-full" style={{ width: `${(c.periodLength / len) * 100}%`, background: PHASE_VAR.menstrual }} />
                       </div>
                     )}
@@ -128,7 +125,7 @@ export default async function InsightsPage() {
               {patterns.map((p) => (
                 <li key={p.name} className="flex items-center justify-between gap-3 py-3">
                   <div>
-                    <p className="font-medium capitalize">{p.name}</p>
+                    <p className="font-medium first-letter:uppercase">{p.name}</p>
                     <p className="text-xs text-(--color-ink-muted)">
                       {plural(p.n, "day")} · {p.share >= 0.5 ? `mostly ${PHASE_NAME[p.phase].toLowerCase()}` : "spread across the cycle"}
                     </p>

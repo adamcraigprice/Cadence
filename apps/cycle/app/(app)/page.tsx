@@ -133,7 +133,7 @@ export default async function TodayPage() {
                 </span>
               )}
               {[...todayLog.symptoms, ...todayLog.mood].map((s) => (
-                <span key={s} className="rounded-full bg-(--color-sunken) px-3 py-1 capitalize text-(--color-ink-muted)">
+                <span key={s} className="rounded-full bg-(--color-sunken) px-3 py-1 text-(--color-ink-muted) first-letter:uppercase">
                   {s}
                 </span>
               ))}
