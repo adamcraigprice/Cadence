@@ -103,7 +103,9 @@ for (const page of pages) {
   // Inside a phone frame there's no real notch inset, so stand one in, and
   // hide the scrollbars a desktop browser would draw.
   const frameStyle = `<style>@media (max-width:1023px){main{padding-top:58px!important}}html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style>`;
-  html = html.replace("<head>", `<head><meta name="robots" content="noindex">${themeScript}${frameStyle}`);
+  html = html
+    .replace("<head>", `<head><meta name="robots" content="noindex">${frameStyle}`)
+    .replace("</head>", `${themeScript}</head>`);
   await writeFile(join(out, page.file), html);
   console.log("saved", page.file);
 }

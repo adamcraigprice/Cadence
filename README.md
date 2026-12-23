@@ -2,7 +2,7 @@
 
 A private, calm period tracker I built for exactly two accounts. It shows where you are in your cycle at a glance, estimates the next period and fertile window as honest ranges, and keeps every bit of the data in its own database: no analytics, no trackers, no sign-ups.
 
-**See it:** https://adamcraigprice.github.io/cadence/ (the showcase, with the real screens on a made-up demo account).
+**See it:** https://adamcraigprice.github.io/Cadence/ (the showcase, with the real screens on a made-up demo account).
 
 Cadence is the first app in a small personal platform: a pnpm monorepo where each app is its own Next.js project and they all share one database and one sign-in.
 
