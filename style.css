@@ -160,7 +160,7 @@ p { margin: 0 0 1em; }
 .phones h3 { font-size: 22px; margin-bottom: 6px; }
 .phones figcaption p { color: var(--muted); font-size: 15px; margin: 0; }
 .phones.pair { justify-content: center; }
-.phones.pair .phone { --w: 230px; --s: 0.5897; }
+.phones.pair .phone { --w: 210px; --s: 0.5385; }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .split.reverse > :first-child { order: 0; }
