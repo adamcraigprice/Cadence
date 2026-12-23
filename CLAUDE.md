@@ -1,4 +1,6 @@
-# Cycle — Private Period Tracker (App 1 of a multi-app personal platform)
+# Cadence — Private Period Tracker (App 1 of a multi-app personal platform)
+
+The app is called **Cadence** in the UI; its code lives in `apps/cycle`.
 
 Private, two-user period tracking webapp. Built for exactly two accounts (no public signup, no third-party data sharing, no analytics SDKs). This is the first app in a personal multi-app platform — architecture must support adding sibling apps later without a rewrite.
 
@@ -49,6 +51,7 @@ This repo is structured as a **monorepo** (pnpm workspaces) so future apps can b
 - `User` — id, email, name, hashed password. Exactly two rows, seeded — no signup flow.
 - `Cycle` — id, userId, startDate, endDate (nullable until the cycle closes), predictedStartDate, predictedEndDate.
 - `DayLog` — id, cycleId, date, flowIntensity (`none | spotting | light | medium | heavy`), symptoms (string array — cramps, headache, bloating, fatigue, etc.), mood (string array), notes (free text).
+- Cycles are **derived from day logs**, never edited by hand: a bleeding day (light/medium/heavy) starts a new cycle when the previous bleeding day is more than 10 days earlier, and a cycle ends the day before the next one starts. Every write rebuilds the user's cycles from their logs in one transaction (`lib/cycles.ts`, `lib/store.ts`). Spotting is logged and shown but never starts a cycle.
 - `CyclePhase` (computed, not stored) — derived per day from cycle day number: menstrual / follicular / ovulation / luteal. Don't persist this — recalculate from `Cycle` + `DayLog` so it stays correct if historical data is edited.
 
 ## Prediction logic

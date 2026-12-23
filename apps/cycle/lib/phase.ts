@@ -3,6 +3,7 @@
 // never persisted — phases are always recomputed from Cycle + DayLog.
 
 import { addDays, diffDays } from "./dates";
+import type { Flow } from "./log-options";
 
 export type Phase = "menstrual" | "follicular" | "ovulation" | "luteal";
 
@@ -11,8 +12,10 @@ export interface CycleData {
   start: string;
   /** Day before the next cycle starts; null while the cycle is open. */
   end: string | null;
-  /** Date keys of days with logged flow (anything above "none"). */
+  /** Date keys of period (bleeding) days. */
   flowDays: string[];
+  /** Logged flow level per date key, where one was logged. */
+  flow?: Record<string, Flow>;
 }
 
 export interface DayPhase {
@@ -206,4 +209,171 @@ export function buildPhaseMap(
   }
 
   return map;
+}
+
+const FLOW_RANK: Record<Flow, number> = {
+  none: 0,
+  spotting: 1,
+  light: 2,
+  medium: 3,
+  heavy: 4,
+};
+
+/**
+ * Expected flow for each day of the next period: for each day-of-period, the
+ * most common level logged on that same day across recent cycles (the mode,
+ * since flow is categorical). Ties go to the most recent cycle's value.
+ * Days with no history come back as null — "unknown" beats a guess.
+ */
+export function predictFlowByDay(
+  cycles: CycleData[],
+  periodLength = averagePeriodLength(cycles),
+): (Flow | null)[] {
+  const recent = sorted(cycles)
+    .filter((c) => c.flow && c.flowDays.length > 0)
+    .slice(-MAX_HISTORY);
+  const out: (Flow | null)[] = [];
+  for (let i = 0; i < periodLength; i++) {
+    const counts = new Map<Flow, { n: number; latest: number }>();
+    recent.forEach((c, idx) => {
+      const v = c.flow![addDays(c.start, i)];
+      if (!v || v === "none") return;
+      const prev = counts.get(v);
+      counts.set(v, { n: (prev?.n ?? 0) + 1, latest: idx });
+    });
+    let best: Flow | null = null;
+    let bestN = 0;
+    let bestLatest = -1;
+    for (const [v, { n, latest }] of counts) {
+      if (n > bestN || (n === bestN && latest > bestLatest)) {
+        best = v;
+        bestN = n;
+        bestLatest = latest;
+      }
+    }
+    out.push(best);
+  }
+  return out;
+}
+
+export function flowRank(flow: Flow | null | undefined): number {
+  return flow ? FLOW_RANK[flow] : 0;
+}
+
+export interface CycleStat {
+  start: string;
+  /** Null for the open, current cycle. */
+  length: number | null;
+  periodLength: number;
+}
+
+export interface CycleStats {
+  cycles: CycleStat[];
+  averageLength: number | null;
+  shortest: number | null;
+  longest: number | null;
+  averagePeriod: number | null;
+  completed: number;
+}
+
+export function cycleStats(cycles: CycleData[]): CycleStats {
+  const cs = sorted(cycles);
+  const stats: CycleStat[] = cs.map((c, i) => {
+    const next = cs[i + 1];
+    const length = next
+      ? diffDays(next.start, c.start)
+      : c.end
+        ? diffDays(c.end, c.start) + 1
+        : null;
+    return { start: c.start, length, periodLength: c.flowDays.length };
+  });
+  const lengths = stats
+    .map((s) => s.length)
+    .filter((n): n is number => n !== null)
+    .slice(-MAX_HISTORY);
+  const periods = stats
+    .map((s) => s.periodLength)
+    .filter((n) => n > 0)
+    .slice(-MAX_HISTORY);
+  const avg = (xs: number[]) =>
+    xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null;
+  return {
+    cycles: stats,
+    averageLength: avg(lengths),
+    shortest: lengths.length ? Math.min(...lengths) : null,
+    longest: lengths.length ? Math.max(...lengths) : null,
+    averagePeriod: avg(periods),
+    completed: stats.filter((s) => s.length !== null).length,
+  };
+}
+
+export interface Window {
+  start: string;
+  end: string;
+  /** Estimated ovulation day inside the window. */
+  peak: string;
+}
+
+/**
+ * Estimated fertile window for the cycle that ends just before `nextStart`:
+ * ovulation ≈ next period minus the luteal length, and the window runs from
+ * five days before ovulation to the day after it.
+ */
+export function fertileWindow(nextStart: string): Window {
+  const peak = addDays(nextStart, -LUTEAL_DAYS);
+  return { start: addDays(peak, -5), end: addDays(peak, 1), peak };
+}
+
+export interface TodaySummary {
+  cycleDay: number;
+  phase: Phase;
+  /** Average (or default) cycle length used for the current cycle. */
+  cycleLength: number;
+  periodLength: number;
+  /** Day number within the period, when today is a period day. */
+  periodDay: number | null;
+  prediction: PeriodPrediction;
+  /** Fertile window that is current or next to come. */
+  fertile: Window;
+  /** Days past the end of the predicted range, when no period is logged. */
+  daysLate: number;
+  expectedFlow: (Flow | null)[];
+}
+
+export function todaySummary(
+  cycles: CycleData[],
+  todayKey: string,
+): TodaySummary | null {
+  const cs = sorted(cycles);
+  const prediction = predictNextPeriod(cs);
+  if (!prediction) return null;
+  const last = cs[cs.length - 1];
+  if (todayKey < last.start) return null;
+  const { length } = averageCycleLength(cs);
+  const periodLength = averagePeriodLength(cs);
+  const phaseMap = buildPhaseMap(cs, todayKey, todayKey, todayKey);
+  const phase = phaseMap.get(todayKey)?.phase ?? "luteal";
+  const cycleDay = diffDays(todayKey, last.start) + 1;
+
+  let periodDay: number | null = null;
+  if (last.flowDays.includes(todayKey)) {
+    periodDay = last.flowDays.filter((d) => d <= todayKey).length;
+  }
+
+  let fertile = fertileWindow(prediction.start);
+  if (todayKey > fertile.end) fertile = fertileWindow(addDays(prediction.start, length));
+
+  const daysLate = Math.max(0, diffDays(todayKey, prediction.rangeEnd));
+
+  return {
+    cycleDay,
+    phase,
+    cycleLength: length,
+    periodLength,
+    periodDay,
+    prediction,
+    fertile,
+    daysLate,
+    expectedFlow: predictFlowByDay(cs, periodLength),
+  };
 }

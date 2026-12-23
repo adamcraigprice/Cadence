@@ -37,3 +37,12 @@ export function formatKey(
     timeZone: "UTC",
   });
 }
+
+export const shortDate = (key: string) => formatKey(key, { month: "short", day: "numeric" });
+
+/** "Dec 29 – Jan 1", or "Dec 29 – 31" within one month. */
+export function rangeLabel(a: string, b: string): string {
+  if (a === b) return shortDate(a);
+  if (a.slice(0, 7) === b.slice(0, 7)) return `${shortDate(a)} – ${Number(b.slice(8, 10))}`;
+  return `${shortDate(a)} – ${shortDate(b)}`;
+}

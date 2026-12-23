@@ -108,3 +108,60 @@ test("overdue open cycle stays luteal instead of showing phantom flow", () => {
   assert.equal(map.get("2026-03-03")?.phase, "menstrual");
   assert.equal(map.get("2026-03-03")?.predicted, true);
 });
+
+import { cycleStats, fertileWindow, predictFlowByDay, todaySummary } from "./phase";
+
+function withFlow(start: string, levels: string[], end: string | null): CycleData {
+  const flow: Record<string, "light" | "medium" | "heavy"> = {};
+  levels.forEach((l, i) => (flow[addDays(start, i)] = l as "light" | "medium" | "heavy"));
+  return { start, end, flowDays: Object.keys(flow), flow };
+}
+
+const flowHistory: CycleData[] = [
+  withFlow("2026-01-01", ["medium", "heavy", "medium", "light"], "2026-01-28"),
+  withFlow("2026-01-29", ["heavy", "heavy", "medium", "light"], "2026-02-26"),
+  withFlow("2026-02-27", ["medium", "heavy", "light", "light"], null),
+];
+
+test("expected flow per day is the mode, not an average", () => {
+  assert.deepEqual(predictFlowByDay(flowHistory), ["medium", "heavy", "medium", "light"]);
+});
+
+test("expected flow tie goes to the most recent cycle", () => {
+  const two = flowHistory.slice(1);
+  // Day 3: medium (older) vs light (newer) → light.
+  assert.equal(predictFlowByDay(two)[2], "light");
+});
+
+test("expected flow is null where nothing was ever logged", () => {
+  const bare: CycleData[] = [{ start: "2026-01-01", end: null, flowDays: flowRun("2026-01-01", 3) }];
+  assert.deepEqual(predictFlowByDay(bare), [null, null, null]);
+});
+
+test("cycle stats", () => {
+  const s = cycleStats(history);
+  assert.equal(s.completed, 3);
+  assert.equal(s.averageLength, 29);
+  assert.equal(s.shortest, 28);
+  assert.equal(s.longest, 30);
+  assert.equal(s.averagePeriod, 5);
+  assert.equal(s.cycles[3].length, null);
+});
+
+test("fertile window sits 14 days before the next period", () => {
+  assert.deepEqual(fertileWindow("2026-04-27"), {
+    start: "2026-04-08",
+    end: "2026-04-14",
+    peak: "2026-04-13",
+  });
+});
+
+test("today summary: cycle day, period day and lateness", () => {
+  const s = todaySummary(history, "2026-03-31")!;
+  assert.equal(s.cycleDay, 3);
+  assert.equal(s.periodDay, 3);
+  assert.equal(s.phase, "menstrual");
+  assert.equal(s.daysLate, 0);
+  const late = todaySummary(history, "2026-05-02")!;
+  assert.equal(late.daysLate, 4); // range ended 2026-04-28
+});
