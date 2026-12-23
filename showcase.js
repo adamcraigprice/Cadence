@@ -3,9 +3,12 @@
   var frames = Array.prototype.slice.call(document.querySelectorAll("iframe[data-screen]"));
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".theme button"));
 
+  // Bump when the screens are rebuilt, so browsers don't mix old and new.
+  var VERSION = "4";
+
   function setTheme(theme) {
     frames.forEach(function (f) {
-      var src = "screens/" + f.getAttribute("data-screen") + (theme === "dark" ? "?theme=dark" : "");
+      var src = "screens/" + f.getAttribute("data-screen") + "?v=" + VERSION + (theme === "dark" ? "&theme=dark" : "");
       if (f.getAttribute("src") !== src) f.setAttribute("src", src);
     });
     buttons.forEach(function (b) {
