@@ -153,10 +153,10 @@ p { margin: 0 0 1em; }
 .section-head h2, .split h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 18px; }
 .lede, .split p { color: var(--muted); font-size: 18px; }
 
-.phones { display: flex; gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 28px; margin: 0 -4px; }
+.phones { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 28px; margin: 0 -4px; }
 .phones figure { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 18px; }
-.phones .phone { --w: 250px; --s: 0.6410; }
-.phones figcaption { max-width: 272px; }
+.phones .phone { --w: 236px; --s: 0.6051; }
+.phones figcaption { max-width: 258px; }
 .phones h3 { font-size: 22px; margin-bottom: 6px; }
 .phones figcaption p { color: var(--muted); font-size: 15px; margin: 0; }
 .phones.pair { justify-content: center; }
