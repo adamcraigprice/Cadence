@@ -4,6 +4,8 @@ A private, calm period tracker I built for exactly two accounts. It shows where 
 
 **See it:** https://adamcraigprice.github.io/Cadence/ (the showcase, with the real screens on a made-up demo account).
 
+[![Cadence](docs/media/cadence-card.png)](https://adamcraigprice.github.io/Cadence/)
+
 Cadence is the first app in a small personal platform: a pnpm monorepo where each app is its own Next.js project and they all share one database and one sign-in.
 
 ## What it does

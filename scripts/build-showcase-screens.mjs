@@ -61,7 +61,9 @@ const copied = new Map();
 async function copyAsset(url) {
   const clean = url.split("?")[0];
   if (copied.has(clean)) return copied.get(clean);
-  const name = basename(clean);
+  // The stylesheet gets a stable name, so a cached page never points at a
+  // stylesheet that a later rebuild renamed.
+  const name = clean.endsWith(".css") ? "app.css" : basename(clean);
   const res = await get(clean, false);
   let body = Buffer.from(await res.arrayBuffer());
   if (name.endsWith(".css")) {
