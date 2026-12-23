@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence: a private period tracker by Adam Price</title>
+<meta name="description" content="Cadence is a calm, private period tracker built by Adam Price: a cycle ring that shows what's known and what's a guess, honest ranges instead of dates, a careful Flo importer, and no trackers at all.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Cadence: a private period tracker by Adam Price">
+<meta property="og:description" content="A calm, private period tracker: a cycle ring, honest ranges, a careful Flo importer and no trackers.">
+<meta property="og:image" content="media/cadence-card.png">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="screens/assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M 15.42 3.30 A 10 10 0 0 1 22.70 10.58" class="a1"/><path d="M 22.70 15.42 A 10 10 0 0 1 15.42 22.70" class="a2"/><path d="M 10.58 22.70 A 10 10 0 0 1 3.30 15.42" class="a3"/><path d="M 3.30 10.58 A 10 10 0 0 1 10.58 3.30" class="a4"/></svg>
+      Cadence
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#import">Flo import</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="https://github.com/adamcraigprice/cadence">Code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">A project by <a href="https://adamcraigprice.vercel.app/">Adam Price</a></p>
+      <h1 id="hero-title">A quiet place to keep track of a cycle.</h1>
+      <p class="pitch">Cadence is a private period tracker for two people. It draws the current cycle as a ring, gives the next period and fertile window as honest ranges, and keeps every bit of the data in its own database. No analytics, no trackers, no sign-ups, nothing to sell.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#screens">See the screens</a>
+        <a class="btn ghost" href="https://github.com/adamcraigprice/cadence">View the code</a>
+      </div>
+      <div class="theme" role="group" aria-label="Screen theme">
+        <span>Screens in</span>
+        <button type="button" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+    <figure class="hero-phone">
+      <div class="phone large"><iframe data-screen="today.html" title="Cadence Today screen" loading="eager" sandbox="allow-scripts" src="screens/today.html"></iframe></div>
+      <figcaption>Tap the tabs. These are the real screens, saved from a demo account with made-up data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="screens" aria-labelledby="screens-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="screens-title">Four screens, nothing more</h2>
+      <p class="lede">It was designed for an iPhone first, with big touch targets, no hover tricks and the safe areas respected, then widened for a laptop. Every screen also has a dark version.</p>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><iframe data-screen="today.html" title="Today" loading="lazy" sandbox="allow-scripts" src="screens/today.html"></iframe></div>
+        <figcaption><h3>Today</h3><p>Cycle day, phase and the ring. The next period and fertile window sit underneath as ranges.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><iframe data-screen="calendar.html" title="Calendar" loading="lazy" sandbox="allow-scripts" src="screens/calendar.html"></iframe></div>
+        <figcaption><h3>Calendar</h3><p>Days coloured by phase. Logged periods are solid and the expected one is dashed.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><iframe data-screen="log.html" title="Logging a day" loading="lazy" sandbox="allow-scripts" src="screens/log.html"></iframe></div>
+        <figcaption><h3>Logging a day</h3><p>Flow, symptoms, mood and a note in one sheet. A drop fills up with the flow level.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><iframe data-screen="insights.html" title="Insights" loading="lazy" sandbox="allow-scripts" src="screens/insights.html"></iframe></div>
+        <figcaption><h3>Insights</h3><p>Averages, how much cycles vary, recent cycle lengths and which phase each symptom tends to show up in.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band ring-band" aria-labelledby="ring-title">
+  <div class="wrap split">
+    <div class="ring-art" aria-hidden="true">
+      <svg viewBox="0 0 300 300" id="ring-demo"></svg>
+    </div>
+    <div>
+      <h2 id="ring-title">The ring shows what's known and what's a guess</h2>
+      <p>Most trackers put a confident date on the next period. Cycles don't work like that, and the less history there is, the less a single date means. So the Today screen draws the whole cycle as a ring with one slice per day.</p>
+      <p>Days that have happened are solid. Days ahead are pale, because they're estimates. Today's slice is a little thicker and has a marker on it. The phases are the one place colour carries meaning: rose for the period, sage for follicular, lavender for ovulation and honey for luteal.</p>
+      <ul class="legend">
+        <li><i class="p1"></i>Period</li>
+        <li><i class="p2"></i>Follicular</li>
+        <li><i class="p3"></i>Ovulation</li>
+        <li><i class="p4"></i>Luteal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="import" aria-labelledby="import-title">
+  <div class="wrap split reverse">
+    <div>
+      <h2 id="import-title">Bringing years of history over from Flo</h2>
+      <p>Flo has no export button. The data comes as a JSON file emailed after a support request, with no published schema, and the field names change. So the importer doesn't trust any one shape.</p>
+      <ul class="ticks">
+        <li>It walks every object in the file and recognises dates, flow, symptoms and moods by key and value patterns, including epoch timestamps and CSV files.</li>
+        <li>A date like 03/05/2026 could be March or May, so it's skipped rather than guessed. Values it doesn't know are listed for you, not dropped quietly.</li>
+        <li>Every period it finds is shown with its dates and flow before anything is saved. You can fix a date, untick a row, or choose what to mark days the file gave no flow level for.</li>
+        <li>The file is read on the phone. Nothing is uploaded until you tap Import, and days already logged in Cadence are never overwritten.</li>
+      </ul>
+    </div>
+    <div class="phones pair">
+      <figure>
+        <div class="phone"><iframe data-screen="import.html" title="Import from Flo" loading="lazy" sandbox="allow-scripts" src="screens/import.html"></iframe></div>
+        <figcaption><h3>Import</h3></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><iframe data-screen="settings.html" title="Settings" loading="lazy" sandbox="allow-scripts" src="screens/settings.html"></iframe></div>
+        <figcaption><h3>Settings</h3></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="how-title">How it works</h2>
+      <p class="lede">The prediction logic is small, pure TypeScript with tests on made-up histories. These are the choices that mattered.</p>
+    </div>
+    <div class="cards">
+      <article>
+        <h3>Cycles are derived, never hand-edited</h3>
+        <p>A bleeding day starts a new cycle when the last one was more than 10 days earlier. Every save rebuilds the cycles from the day logs in one transaction, so editing, back-filling and importing can't leave them out of step. Spotting is logged but never starts a cycle.</p>
+      </article>
+      <article>
+        <h3>Ranges, not dates</h3>
+        <p>The next period is a rolling average of the last six cycles, shown as the range between the shortest and longest of them, with how many cycles it rests on. With little history it says so and widens the range.</p>
+      </article>
+      <article>
+        <h3>Expected flow uses the mode</h3>
+        <p>Flow is a category, not a number, so the expected level for each day of the next period is the most common level logged on that same day before. Days with no history stay blank instead of getting a made-up value.</p>
+      </article>
+      <article>
+        <h3>Phases are recomputed every time</h3>
+        <p>Ovulation is a five-day window centred 14 days before the next period, since the luteal phase is the steadier half. Nothing about phases is stored, and a late period stays luteal until it's actually logged.</p>
+      </article>
+      <article>
+        <h3>"Today" is your today</h3>
+        <p>The server runs in UTC, so a Toronto evening would already be tomorrow. The browser sets a time-zone cookie and every page works out the date where you are.</p>
+      </article>
+      <article>
+        <h3>A platform, not a one-off</h3>
+        <p>It's a pnpm monorepo. Each app is its own Next.js project on its own subdomain, sharing one Postgres database and one sign-in cookie through small packages. Cadence is the first app in it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="privacy-title">Private by design</h2>
+      <p>It holds health data, so the rules are things the code enforces rather than things to remember.</p>
+    </div>
+    <ul class="ticks">
+      <li>Two seeded accounts with credentials only. There is no sign-up page.</li>
+      <li>No analytics, crash reporting, ads or third-party scripts. The fonts are bundled at build time and served from the app.</li>
+      <li>Every query is scoped to the signed-in person. Pages go out with no-store caching, no referrer and no framing.</li>
+      <li>Your data, your call: download all of it as JSON, or delete it all, from Settings.</li>
+      <li>Estimates are labelled as estimates, with a plain note that they aren't for contraception. No streaks, nudges or notifications.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="stack-title">Built with</h2>
+    </div>
+    <ul class="chips">
+      <li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Server Components</li><li>Server Actions</li><li>Tailwind CSS 4</li><li>Prisma 6</li><li>PostgreSQL</li><li>Auth.js 5</li><li>pnpm workspaces</li><li>Node test runner</li><li>Render</li>
+    </ul>
+    <dl class="numbers">
+      <div><dt>27</dt><dd>tests on made-up histories</dd></div>
+      <div><dt>4</dt><dd>screens</dd></div>
+      <div><dt>0</dt><dd>third-party scripts</dd></div>
+      <div><dt>0</dt><dd>UI or icon libraries</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Built by <a href="https://adamcraigprice.vercel.app/">Adam Price</a>, Computer Science at the University of Waterloo. The code is on <a href="https://github.com/adamcraigprice/cadence">GitHub</a>.</p>
+    <p class="small">Every screen on this page comes from a demo account with a made-up history. None of it is real data.</p>
+  </div>
+</footer>
+
+<script src="showcase.js" defer></script>
+</body>
+</html>
